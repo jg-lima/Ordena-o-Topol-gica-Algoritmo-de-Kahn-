@@ -3,7 +3,7 @@
 #include "fila.h"
 #include "kahn.h"
 
-int kahn_ordena(const Grafo *g, int *ordem)
+int kahn_ordena(const Grafo *g, int *ordem, int *grau_restante)
 {
     int n = grafo_num_vertices(g);
     int *grau = calloc(n, sizeof(int));
@@ -41,6 +41,11 @@ int kahn_ordena(const Grafo *g, int *ordem)
                 fila_insere(S, w);
         }
     }
+
+    /* 4) Se sobrou aresta (algum grau > 0), existe ciclo: k < n. */
+    if (grau_restante != NULL)
+        for (int v = 0; v < n; v++)
+            grau_restante[v] = grau[v];
 
     free(grau);
     fila_libera(S);

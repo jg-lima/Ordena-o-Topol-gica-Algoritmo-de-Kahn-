@@ -2,7 +2,8 @@
  * Ordenação topológica (algoritmo de Kahn).
  *
  * Lê o grafo de um arquivo (ou da entrada padrão), mostra a lista de
- * adjacência e a ordenação topológica obtida pelo algoritmo de Kahn.
+ * adjacência e a ordenação topológica obtida pelo algoritmo de Kahn,
+ * ou informa que existe ciclo (dependência circular).
  *
  * Uso:  ./kahn [arquivo]
  */
@@ -101,26 +102,42 @@ int main(int argc, char *argv[])
     printf("\n");
 
     int *ordem = malloc(n * sizeof(int));
-    if (ordem == NULL) {
+    int *resto = malloc(n * sizeof(int));
+    if (ordem == NULL || resto == NULL) {
         fprintf(stderr, "Erro: memória insuficiente.\n");
+        free(ordem);
+        free(resto);
         grafo_libera(g);
         return 1;
     }
 
-    int k = kahn_ordena(g, ordem);
+    int k = kahn_ordena(g, ordem, resto);
 
-    printf("Ordenação topológica:\n");
-    for (int i = 0; i < k; i++) {
-        printf("  %2d. ", i + 1);
-        imprime_vertice(g, ordem[i]);
+    if (k == n) {
+        printf("Ordenação topológica:\n");
+        for (int i = 0; i < n; i++) {
+            printf("  %2d. ", i + 1);
+            imprime_vertice(g, ordem[i]);
+            printf("\n");
+        }
+        printf("\nOrdem: ");
+        for (int i = 0; i < n; i++)
+            printf(i ? " %d" : "%d", ordem[i]);
         printf("\n");
+    } else {
+        printf("ERRO: o grafo tem ciclo (dependência circular), não existe ordenação topológica.\n");
+        printf("Foram ordenados %d de %d vértices. Ficaram de fora, por estarem num ciclo\n"
+               "ou dependerem de um:\n", k, n);
+        for (int v = 0; v < n; v++)
+            if (resto[v] > 0) {
+                printf("  ");
+                imprime_vertice(g, v);
+                printf("\n");
+            }
     }
-    printf("\nOrdem: ");
-    for (int i = 0; i < k; i++)
-        printf(i ? " %d" : "%d", ordem[i]);
-    printf("\n");
 
     free(ordem);
+    free(resto);
     grafo_libera(g);
-    return 0;
+    return k == n ? 0 : 2;
 }
