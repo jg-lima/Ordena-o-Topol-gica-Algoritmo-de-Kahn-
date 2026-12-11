@@ -5,7 +5,9 @@
  * adjacência e a ordenação topológica obtida pelo algoritmo de Kahn,
  * ou informa que existe ciclo (dependência circular).
  *
- * Uso:  ./kahn [arquivo]
+ * Uso:  ./kahn [-p] [arquivo]
+ *   -p       mostra o passo a passo (fila S, graus de entrada e lista L)
+ *   arquivo  entrada no formato descrito no README; sem arquivo, lê da entrada padrão
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -86,9 +88,18 @@ static Grafo *le_grafo(FILE *arq)
 
 int main(int argc, char *argv[])
 {
+    int passo_a_passo = 0;
+    const char *caminho = NULL;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-p") == 0)
+            passo_a_passo = 1;
+        else
+            caminho = argv[i];
+    }
+
     FILE *arq = stdin;
-    if (argc > 1 && (arq = fopen(argv[1], "r")) == NULL) {
-        perror(argv[1]);
+    if (caminho != NULL && (arq = fopen(caminho, "r")) == NULL) {
+        perror(caminho);
         return 1;
     }
     Grafo *g = le_grafo(arq);
@@ -111,7 +122,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    int k = kahn_ordena(g, ordem, resto);
+    int k = kahn_ordena(g, ordem, resto, passo_a_passo);
 
     if (k == n) {
         printf("Ordenação topológica:\n");
