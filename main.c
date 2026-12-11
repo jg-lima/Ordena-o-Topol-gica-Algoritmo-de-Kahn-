@@ -1,15 +1,17 @@
 /*
  * Ordenação topológica (algoritmo de Kahn).
  *
- * Etapa atual: lê o grafo de um arquivo (ou da entrada padrão)
- * e mostra a lista de adjacência com o nome de cada vértice.
+ * Lê o grafo de um arquivo (ou da entrada padrão), mostra a lista de
+ * adjacência e a ordenação topológica obtida pelo algoritmo de Kahn.
  *
  * Uso:  ./kahn [arquivo]
  */
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "grafo.h"
+#include "kahn.h"
 
 #define TAM_LINHA 512
 
@@ -28,6 +30,17 @@ static int le_linha(FILE *arq, char *buf, int *num_linha)
         return 1;
     }
     return 0;
+}
+
+/* "[v] nome", ou só "v" quando o nome é o próprio número */
+static void imprime_vertice(const Grafo *g, int v)
+{
+    char num[16];
+    snprintf(num, sizeof num, "%d", v);
+    if (strcmp(num, grafo_nome(g, v)) == 0)
+        printf("%d", v);
+    else
+        printf("[%d] %s", v, grafo_nome(g, v));
 }
 
 static Grafo *le_grafo(FILE *arq)
@@ -83,8 +96,31 @@ int main(int argc, char *argv[])
     if (g == NULL)
         return 1;
 
+    int n = grafo_num_vertices(g);
     grafo_imprime(g);
+    printf("\n");
 
+    int *ordem = malloc(n * sizeof(int));
+    if (ordem == NULL) {
+        fprintf(stderr, "Erro: memória insuficiente.\n");
+        grafo_libera(g);
+        return 1;
+    }
+
+    int k = kahn_ordena(g, ordem);
+
+    printf("Ordenação topológica:\n");
+    for (int i = 0; i < k; i++) {
+        printf("  %2d. ", i + 1);
+        imprime_vertice(g, ordem[i]);
+        printf("\n");
+    }
+    printf("\nOrdem: ");
+    for (int i = 0; i < k; i++)
+        printf(i ? " %d" : "%d", ordem[i]);
+    printf("\n");
+
+    free(ordem);
     grafo_libera(g);
     return 0;
 }
