@@ -1,0 +1,34 @@
+# Disciplinas e pré-requisitos.  Aresta "u v" = u é pré-requisito de v
+10 11
+Inteligência Artificial
+Estrutura de Dados II
+Cálculo I
+Teoria dos Grafos
+Introdução à Programação
+Probabilidade e Estatística
+Estrutura de Dados I
+Análise e Projeto de Algoritmos
+Matemática Discreta
+Cálculo II
+# Introdução à Programação -> Estrutura de Dados I
+4 6
+# Cálculo I -> Cálculo II
+2 9
+# Estrutura de Dados I -> Estrutura de Dados II
+6 1
+# Matemática Discreta -> Teoria dos Grafos
+8 3
+# Estrutura de Dados I -> Teoria dos Grafos
+6 3
+# Cálculo II -> Probabilidade e Estatística
+9 5
+# Estrutura de Dados II -> Análise e Projeto de Algoritmos
+1 7
+# Teoria dos Grafos -> Análise e Projeto de Algoritmos
+3 7
+# Matemática Discreta -> Análise e Projeto de Algoritmos
+8 7
+# Probabilidade e Estatística -> Inteligência Artificial
+5 0
+# Análise e Projeto de Algoritmos -> Inteligência Artificial
+7 0

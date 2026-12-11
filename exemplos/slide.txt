@@ -1,0 +1,17 @@
+# Grafo do exemplo do vídeo (6 vértices, 8 arestas)
+# Formato: "N M", depois N nomes (um por linha), depois M arestas "u v" (u vem antes de v)
+6 8
+0
+1
+2
+3
+4
+5
+2 0
+2 4
+0 1
+0 3
+4 3
+4 5
+3 1
+5 1

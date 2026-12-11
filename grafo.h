@@ -9,6 +9,8 @@
  * ou seja, u é pré-requisito de v.
  */
 
+#define TAM_NOME 128
+
 typedef struct grafo Grafo;
 
 /* Cria um grafo com n vértices (0 .. n-1) e nenhuma aresta. */
@@ -28,6 +30,10 @@ int grafo_grau_saida(const Grafo *g, int v);
 
 /* i-ésimo vizinho de v (0 <= i < grafo_grau_saida(g, v)). */
 int grafo_vizinho(const Grafo *g, int v, int i);
+
+/* Nome do vértice (por exemplo, o nome da disciplina). */
+void grafo_define_nome(Grafo *g, int v, const char *nome);
+const char *grafo_nome(const Grafo *g, int v);
 
 /* Mostra a lista de adjacência na tela. */
 void grafo_imprime(const Grafo *g);

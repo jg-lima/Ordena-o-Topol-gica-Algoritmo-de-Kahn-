@@ -1,28 +1,87 @@
 /*
  * Ordenação topológica (algoritmo de Kahn).
  *
- * Etapa atual: monta o grafo do exemplo do slide direto no código
- * e mostra a lista de adjacência, para testar o TAD Grafo.
+ * Etapa atual: lê o grafo de um arquivo (ou da entrada padrão)
+ * e mostra a lista de adjacência com o nome de cada vértice.
+ *
+ * Uso:  ./kahn [arquivo]
  */
 #include <stdio.h>
+#include <string.h>
 
 #include "grafo.h"
 
-int main(void)
-{
-    /* grafo do exemplo: 6 vértices, aresta u v = u vem antes de v */
-    int arestas[][2] = {
-        {2, 0}, {2, 4}, {0, 1}, {0, 3}, {4, 3}, {4, 5}, {3, 1}, {5, 1}
-    };
-    int m = sizeof(arestas) / sizeof(arestas[0]);
+#define TAM_LINHA 512
 
-    Grafo *g = grafo_cria(6);
-    if (g == NULL) {
-        fprintf(stderr, "Erro: memória insuficiente.\n");
+/* Lê a próxima linha útil (pula linhas vazias e comentários com #). */
+static int le_linha(FILE *arq, char *buf, int *num_linha)
+{
+    while (fgets(buf, TAM_LINHA, arq) != NULL) {
+        (*num_linha)++;
+        buf[strcspn(buf, "\r\n")] = '\0';
+        char *p = buf;
+        while (*p == ' ' || *p == '\t')
+            p++;
+        if (*p == '\0' || *p == '#')
+            continue;
+        memmove(buf, p, strlen(p) + 1);
         return 1;
     }
-    for (int i = 0; i < m; i++)
-        grafo_insere_aresta(g, arestas[i][0], arestas[i][1]);
+    return 0;
+}
+
+static Grafo *le_grafo(FILE *arq)
+{
+    char linha[TAM_LINHA];
+    int nl = 0, n, m;
+
+    if (!le_linha(arq, linha, &nl) || sscanf(linha, "%d %d", &n, &m) != 2 || n <= 0 || m < 0) {
+        fprintf(stderr, "Erro na linha %d: esperava \"N M\" (vértices e arestas).\n", nl);
+        return NULL;
+    }
+    Grafo *g = grafo_cria(n);
+    if (g == NULL) {
+        fprintf(stderr, "Erro: memória insuficiente.\n");
+        return NULL;
+    }
+    for (int v = 0; v < n; v++) {
+        if (!le_linha(arq, linha, &nl)) {
+            fprintf(stderr, "Erro: faltou o nome do vértice %d.\n", v);
+            grafo_libera(g);
+            return NULL;
+        }
+        grafo_define_nome(g, v, linha);
+    }
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        if (!le_linha(arq, linha, &nl) || sscanf(linha, "%d %d", &u, &v) != 2) {
+            fprintf(stderr, "Erro na linha %d: esperava a aresta %d de %d no formato \"u v\".\n",
+                    nl, i + 1, m);
+            grafo_libera(g);
+            return NULL;
+        }
+        if (!grafo_insere_aresta(g, u, v)) {
+            fprintf(stderr, "Erro na linha %d: aresta %d -> %d usa vértice fora de 0..%d.\n",
+                    nl, u, v, n - 1);
+            grafo_libera(g);
+            return NULL;
+        }
+    }
+    return g;
+}
+
+int main(int argc, char *argv[])
+{
+    FILE *arq = stdin;
+    if (argc > 1 && (arq = fopen(argv[1], "r")) == NULL) {
+        perror(argv[1]);
+        return 1;
+    }
+    Grafo *g = le_grafo(arq);
+    if (arq != stdin)
+        fclose(arq);
+    if (g == NULL)
+        return 1;
 
     grafo_imprime(g);
 
