@@ -5,7 +5,7 @@ Projeto final de Estrutura de Dados I (2026.2), prof. Daniel Faustino Lacerda de
 - **Nome:** João Gabriel Lima de Lucena
 - **Matrícula:** 20250019797
 - **Algoritmo escolhido:** 7. Ordenação topológica (algoritmo de Kahn)
-- **Vídeo (YouTube):** [link]
+- **Vídeo (YouTube):** https://youtu.be/LC7SIJSPgVM
 
 ## O que o programa faz
 
