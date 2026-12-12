@@ -6,8 +6,8 @@
 struct fila {
     int *dados;
     int capacidade;
-    int inicio;     /* posição do primeiro elemento */
-    int qtd;        /* quantos elementos há na fila */
+    int inicio;     
+    int qtd; 
 };
 
 Fila *fila_cria(int capacidade)

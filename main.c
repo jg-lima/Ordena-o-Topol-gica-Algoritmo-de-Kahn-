@@ -18,7 +18,6 @@
 
 #define TAM_LINHA 512
 
-/* Lê a próxima linha útil (pula linhas vazias e comentários com #). */
 static int le_linha(FILE *arq, char *buf, int *num_linha)
 {
     while (fgets(buf, TAM_LINHA, arq) != NULL) {
@@ -35,7 +34,6 @@ static int le_linha(FILE *arq, char *buf, int *num_linha)
     return 0;
 }
 
-/* "[v] nome", ou só "v" quando o nome é o próprio número */
 static void imprime_vertice(const Grafo *g, int v)
 {
     char num[16];

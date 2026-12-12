@@ -5,7 +5,6 @@
 #include "fila.h"
 #include "kahn.h"
 
-/* " (nome)" se o vértice tem nome próprio; vazio se o nome é o próprio número */
 static void imprime_nome(const Grafo *g, int v)
 {
     char num[16];
@@ -41,7 +40,7 @@ int kahn_ordena(const Grafo *g, int *ordem, int *grau_restante, int passo_a_pass
         return -1;
     }
 
-    /* 1) Grau de entrada de cada vértice: percorre todas as arestas. O(V + E) */
+    /* 1) Grau de entrada de cada vértice */
     for (int u = 0; u < n; u++)
         for (int i = 0; i < grafo_grau_saida(g, u); i++)
             grau[grafo_vizinho(g, u, i)]++;
@@ -59,15 +58,13 @@ int kahn_ordena(const Grafo *g, int *ordem, int *grau_restante, int passo_a_pass
         printf("\n\n");
     }
 
-    /* 3) Enquanto S não estiver vazia. Cada vértice entra e sai de S
-     *    no máximo uma vez, e cada aresta é olhada uma única vez:
-     *    O(V + E) no total. */
-    int k = 0; /* tamanho de L (ordem) */
+    /* 3) Enquanto S não estiver vazia. Cada vértice entra e sai de S*/
+    int k = 0;
     int passo = 1;
     while (!fila_vazia(S)) {
         int v;
-        fila_remove(S, &v);     /* remova um vértice v de S */
-        ordem[k++] = v;         /* insira v em L */
+        fila_remove(S, &v);    
+        ordem[k++] = v;       
 
         if (passo_a_passo) {
             printf("Passo %d: sai %d", passo++, v);
@@ -75,14 +72,13 @@ int kahn_ordena(const Grafo *g, int *ordem, int *grau_restante, int passo_a_pass
             printf(" da fila e entra em L\n");
         }
 
-        /* para cada aresta (v, w): "remove" a aresta diminuindo o grau de w */
         for (int i = 0; i < grafo_grau_saida(g, v); i++) {
             int w = grafo_vizinho(g, v, i);
             grau[w]--;
             if (passo_a_passo)
                 printf("   aresta %d -> %d: grau[%d] passa a %d%s\n", v, w, w, grau[w],
                        grau[w] == 0 ? "  => entra na fila" : "");
-            if (grau[w] == 0)   /* w não tem mais arestas de entrada */
+            if (grau[w] == 0)   
                 fila_insere(S, w);
         }
 

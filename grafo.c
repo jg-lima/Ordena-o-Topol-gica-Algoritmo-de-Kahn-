@@ -5,10 +5,10 @@
 #include "grafo.h"
 
 struct grafo {
-    int n;              /* número de vértices */
-    int *grau;          /* grau[v]: quantas arestas saem de v */
-    int *capacidade;    /* capacidade[v]: tamanho alocado de adj[v] */
-    int **adj;          /* adj[v][i]: i-ésimo vizinho de v */
+    int n;              
+    int *grau;          
+    int *capacidade;    
+    int **adj;       
     char (*nome)[TAM_NOME];
 };
 
@@ -51,7 +51,6 @@ int grafo_insere_aresta(Grafo *g, int u, int v)
 {
     if (g == NULL || u < 0 || u >= g->n || v < 0 || v >= g->n)
         return 0;
-    /* dobra o vetor de u quando ele enche */
     if (g->grau[u] == g->capacidade[u]) {
         int nova = g->capacidade[u] == 0 ? 4 : 2 * g->capacidade[u];
         int *p = realloc(g->adj[u], nova * sizeof(int));
